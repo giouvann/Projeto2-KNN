@@ -1,0 +1,4 @@
+scikit-learn    # o KNN, o cross-validation e as métricas (F1, precisão, recall)
+pandas          # montar e salvar a tabela de resultados (CSV)
+matplotlib      # gerar os gráficos
+numpy           # operações numéricas
