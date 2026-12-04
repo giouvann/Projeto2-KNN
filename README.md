@@ -68,8 +68,6 @@ py main.py
 
 O programa vai:
 
-O programa vai:
-
 1. Gerar o dataset Make Moons (500 exemplos, noise=0.3)
 2. Exibir no terminal as primeiras linhas, o formato dos dados e a quantidade de exemplos por classe
 3. Mostrar o gráfico da distribuição das classes, com a sobreposição causada pelo ruído
