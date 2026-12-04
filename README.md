@@ -5,7 +5,7 @@
 Este projeto investiga empiricamente como a escolha de um hiperparâmetro afeta a capacidade de aprendizado e de generalização de um modelo de Machine Learning.
 
 - **Modelo:** K-Vizinhos Mais Próximos (`KNeighborsClassifier`)
-- **Hiperparâmetro variado:** `n_neighbors` (K), testado com 10 valores distintos
+- **Hiperparâmetro variado:** `n_neighbors` (K), testado com 9 valores distintos
 - **Dataset:** Make Moons (sintético, 500 amostras, `noise=0.3`)
 - **Validação:** 5-fold Cross-Validation estratificada (`StratifiedKFold`)
 - **Métricas:** F1-Score (principal), Precisão e Recall, todos como média dos 5 folds. Também é calculado o F1 de treino para evidenciar o overfitting.
@@ -64,7 +64,7 @@ Projeto2-KNN/
 Com o ambiente virtual ativo, na pasta do projeto, rode:
 
 ```
-python main.py
+py main.py
 ```
 
 O programa vai:
