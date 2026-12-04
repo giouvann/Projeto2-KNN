@@ -1,11 +1,15 @@
 import pandas as pd
 import matplotlib.pyplot as plt
+import os
 from sklearn.datasets import make_moons
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.model_selection import StratifiedKFold, cross_validate
 from sklearn.inspection import DecisionBoundaryDisplay
+
+# Garante que a pasta de resultados existe
+os.makedirs("resultados", exist_ok=True)
 
 # Gera 500 pontos 2D em formato de duas luas, com ruído
 ruido = 0.3
@@ -27,6 +31,7 @@ plt.scatter(df["x1"], df["x2"], c=df["classe"], cmap="coolwarm", edgecolor="k", 
 plt.xlabel("x1")
 plt.ylabel("x2")
 plt.title(f"Make Moons (n={exemplos}, noise={ruido})")
+plt.savefig("resultados/dados_make_moons.png", dpi=150, bbox_inches="tight")
 plt.show()
 
 # Valores de k que serão testados
@@ -87,6 +92,9 @@ df_resultados["Diferença"] = df_resultados["F1 treino"] - df_resultados["F1 val
 print("\n=== Comparação entre os valores de k ===")
 print(df_resultados.to_string(index=False, float_format="%.4f"))
 
+# Salva a tabela comparativa para usar no relatório
+df_resultados.round(4).to_csv("resultados/tabela_resultados.csv", index=False)
+
 # gráfico K x F1 (treino vs. validação)
 plt.figure(figsize=(8, 5))
 plt.plot(df_resultados["k"], df_resultados["F1 treino"], marker="o", label="Treino")
@@ -98,6 +106,8 @@ plt.xlabel("k (número de vizinhos)")
 plt.ylabel("F1 médio")
 plt.title(f"K x F1 (noise={ruido})")
 plt.legend()
+plt.grid(alpha=0.3)
+plt.savefig("resultados/grafico_f1_vs_k.png", dpi=150, bbox_inches="tight")
 plt.show()
 
 # identifica os três cenários
@@ -116,7 +126,9 @@ for nome, linha in [("Overfitting", k_over),
           f"diferença = {linha['Diferença']:.4f}")
 
 # Etapa 9: fronteira de decisão para os três cenários
-cenarios = [(1, "Overfitting"), (15, "Boa generalização"), (201, "Underfitting")]
+cenarios = [(int(k_over["k"]), "Overfitting"),
+            (int(k_bom["k"]), "Boa generalização"),
+            (int(k_under["k"]), "Underfitting")]
 
 # Cria uma janela com 3 gráficos lado a lado
 fig, eixos = plt.subplots(1, 3, figsize=(15, 4.5))
@@ -142,5 +154,5 @@ for ax, (k, nome) in zip(eixos, cenarios):
     ax.set_ylabel("x2")
 
 plt.tight_layout()  # evita que os textos se sobreponham
-plt.savefig("fronteiras.png", dpi=150)
+plt.savefig("resultados/fronteiras.png", dpi=150, bbox_inches="tight")
 plt.show()
