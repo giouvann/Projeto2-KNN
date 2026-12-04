@@ -31,7 +31,6 @@ Projeto2-KNN/
 ## Pré-requisitos
 
 - Python 3.10 ou superior (testado com 3.13 e 3.14)
-- VS Code (opcional, qualquer editor ou terminal funciona)
 
 ## Instalação das dependências
 
