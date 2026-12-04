@@ -68,12 +68,17 @@ py main.py
 
 O programa vai:
 
-1. Gerar o dataset
-2. Testar cada valor de K com 5-fold Cross-Validation
-3. Imprimir no terminal a tabela com F1, Precisão e Recall médios
-4. Salvar a tabela em `resultados/tabela_resultados.csv`
-5. Salvar o gráfico F1 (treino e validação) × K em `resultados/grafico_f1_vs_k.png`
-6. Indicar os valores de K correspondentes a underfitting, overfitting e boa generalização
+O programa vai:
+
+1. Gerar o dataset Make Moons (500 exemplos, noise=0.3)
+2. Exibir no terminal as primeiras linhas, o formato dos dados e a quantidade de exemplos por classe
+3. Mostrar o gráfico da distribuição das classes, com a sobreposição causada pelo ruído
+4. Testar os valores de K (1, 3, 5, 9, 15, 25, 51, 101 e 201) com validação cruzada estratificada de 5 folds, usando um pipeline com normalização (StandardScaler) e KNN
+5. Imprimir, para cada K, uma tabela com F1, Precisão e Recall de validação em cada fold e a média, além do F1 médio de treino
+6. Imprimir uma tabela comparativa com F1 de treino, F1 de validação, Precisão, Recall e a diferença entre treino e validação
+7. Mostrar o gráfico do F1 médio (treino e validação) × K 
+8. Indicar no terminal os valores de K correspondentes a overfitting, boa generalização e underfitting
+9. Mostrar o gráfico das fronteiras de decisão desses três cenários 
 
 ## Como interpretar os resultados
 
